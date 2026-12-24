@@ -1,8 +1,9 @@
 import express from "express";
 import cors from "cors";
-
+import authRoutes from "./routes/auth.routes.js";
 import healthRoutes from "./routes/health.routes.js";
-
+import postRoutes from "./routes/post.routes.js";
+import likeRoutes from "./routes/like.routes.js";
 import { requestId } from "./middlewares/request-id.middleware.js";
 import { logger } from "./middlewares/logger.middleware.js";
 import { notFound } from "./middlewares/not-found.middleware.js";
@@ -24,6 +25,9 @@ app.use(cors({
 app.use(express.json());
 
 app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/posts", postRoutes);
+app.use("/api/v1/posts", likeRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

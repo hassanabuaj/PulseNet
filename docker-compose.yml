@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pulsenet-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: pulsenet
+      POSTGRES_PASSWORD: pulsenet_dev
+      POSTGRES_DB: pulsenet_db
+
+    ports:
+      - "127.0.0.1:5435:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
