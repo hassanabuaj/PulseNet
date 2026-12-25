@@ -1,12 +1,20 @@
 import * as postService from "../services/post.service.js";
 
 export async function createPost(req, res) {
+
+    const userId = req.user.id;
+
+    const data = req.body;
+
+    const file = req.file;
+
     const post = await postService.createPost(
-        req.user.id,
-        req.body
+        userId,
+        data,
+        file
     );
 
-    res.status(201).json({
+    return res.status(201).json({
         success: true,
         data: post
     });

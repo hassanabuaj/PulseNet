@@ -10,6 +10,8 @@ import {
     registerSchema,
     loginSchema
 } from "../schemas/auth.schema.js";
+import { rateLimit }
+    from "../middlewares/rate-limit.middleware.js";
 
 const router = Router();
 
@@ -23,8 +25,26 @@ router.post(
 
 router.post(
     "/login",
+
+    rateLimit({
+        prefix: "login",
+        limit: 5,
+        windowSeconds: 60
+    }),
+
     validate(loginSchema),
+
     authController.login
+);
+
+router.post(
+    "/refresh",
+    authController.refresh
+);
+
+router.post(
+    "/logout",
+    authController.logout
 );
 
 export default router;

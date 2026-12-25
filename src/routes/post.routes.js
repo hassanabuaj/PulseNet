@@ -17,6 +17,10 @@ import {
     updatePostSchema
 } from "../schemas/post.schema.js";
 
+import { upload } from "../middlewares/upload.middleware.js";
+import { rateLimit }
+    from "../middlewares/rate-limit.middleware.js";
+    
 const router = Router();
 
 router.use(authenticate);
@@ -33,7 +37,18 @@ router.get("/", postController.getPosts);
 
 router.post(
     "/",
+
+    rateLimit({
+        prefix: "create-post",
+        limit: 10,
+        windowSeconds: 60,
+        keyGenerator: req => req.user.id
+    }),
+
+    upload.single("image"),
+
     validate(createPostSchema),
+
     postController.createPost
 );
 

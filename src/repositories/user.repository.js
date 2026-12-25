@@ -33,3 +33,17 @@ export async function createUser(
 
     return result.rows[0];
 }
+
+export async function findUserById(userId) {
+
+    const result = await pool.query(
+        `
+        SELECT id, username, email, avatar_url
+        FROM users
+        WHERE id = $1
+        `,
+        [userId]
+    );
+
+    return result.rows[0] || null;
+}

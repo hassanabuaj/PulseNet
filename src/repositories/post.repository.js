@@ -1,11 +1,29 @@
 import { pool } from "../config/database.js";
 
-export async function createPost(authorId, content) {
+export async function createPost(
+    authorId,
+    content,
+    imageUrl = null
+) {
+
     const result = await pool.query(
-        `INSERT INTO posts (author_id, content)
-         VALUES ($1, $2)
-         RETURNING *`,
-        [authorId, content]
+
+        `
+        INSERT INTO posts (
+            author_id,
+            content,
+            image_url
+        )
+        VALUES ($1, $2, $3)
+        RETURNING *
+        `,
+
+        [
+            authorId,
+            content,
+            imageUrl
+        ]
+
     );
 
     return result.rows[0];
